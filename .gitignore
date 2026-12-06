@@ -1,0 +1,56 @@
+# dependencies
+node_modules/
+
+# web export and Expo build output
+/dist/
+web-build/
+.expo/
+expo-env.d.ts
+
+# generated nginx config; deploy/site.conf.template stays
+deploy/*.conf
+
+# generated native projects
+/ios
+/android
+.kotlin/
+
+# installable builds
+*.apk
+*.aab
+*.ipa
+
+# signing keys and local credentials
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+*.orig.*
+credentials.json
+
+# local env; .env.example stays
+.env
+.env.*
+!.env.example
+
+# Metro
+.metro-health-check*
+
+# debug logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+
+# TypeScript and tests
+*.tsbuildinfo
+coverage/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/

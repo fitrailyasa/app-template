@@ -1,0 +1,34 @@
+{
+  "name": "app-template",
+  "version": "1.0.0",
+  "description": "A starting point for an Android, iOS, and web app.",
+  "author": "Elmu Koding <contact@elmukoding.com>",
+  "homepage": "https://template.elmukoding.com/",
+  "main": "index.ts",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "expo": "~58.1.1",
+    "expo-constants": "~58.0.16",
+    "expo-status-bar": "~58.0.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-web": "^0.21.4"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "export:web": "expo export --platform web && node scripts/prepare-web.js",
+    "render:nginx": "node scripts/render-nginx.js",
+    "test": "node --experimental-strip-types --test src/*.test.ts"
+  },
+  "private": true
+}
