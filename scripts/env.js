@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const defaults = {
-  APP_NAME: "App",
+  APP_NAME: "App - Elmu Koding",
   APP_SLUG: "app",
   APP_VERSION: "1.0.0",
   APP_DESCRIPTION: "A free app for Android, iOS, and the web.",

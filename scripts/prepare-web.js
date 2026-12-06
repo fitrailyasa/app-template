@@ -37,7 +37,7 @@ function addSocialMeta(html) {
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${description}">
-<link rel="apple-touch-icon" href="${site}/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 `;
   return html.replace("</head>", `${block}</head>`);
@@ -105,7 +105,7 @@ function buildPage(source, page) {
 <meta name="theme-color" content="${page.theme}">
 <meta name="application-name" content="${escapeHtml(project.APP_NAME)}">
 <meta name="author" content="${escapeHtml(project.APP_AUTHOR)}">
-<link rel="apple-touch-icon" href="${image}">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="${site}/sitemap.xml">
 ${pwaHead(project)}
 ${canonical}<meta property="og:type" content="website">
@@ -139,7 +139,9 @@ ${schema}`;
 const source = fs.readFileSync(indexPath, "utf8");
 const indexable = project.SITE_INDEXABLE !== "false";
 const pageTitle =
-  project.APP_PUBLISHER && project.APP_PUBLISHER !== project.APP_NAME
+  project.APP_PUBLISHER &&
+  project.APP_PUBLISHER !== project.APP_NAME &&
+  !project.APP_NAME.includes(project.APP_PUBLISHER)
     ? `${project.APP_NAME} | ${project.APP_PUBLISHER}`
     : project.APP_NAME;
 const page = buildPage(source, {
@@ -174,6 +176,10 @@ const page = buildPage(source, {
 
 fs.writeFileSync(indexPath, page);
 fs.copyFileSync(path.join(__dirname, "..", "assets", "icon.png"), path.join(dist, "icon.png"));
+fs.copyFileSync(
+  path.join(__dirname, "..", "assets", "apple-touch-icon.png"),
+  path.join(dist, "apple-touch-icon.png"),
+);
 const legalTokens = {
   "{{APP_NAME}}": project.APP_NAME,
   "{{APP_PUBLISHER}}": project.APP_PUBLISHER,

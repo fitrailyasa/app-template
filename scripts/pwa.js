@@ -139,6 +139,7 @@ function writePwa(dist, project, options) {
       "/",
       "/favicon.ico",
       "/icon.png",
+      "/apple-touch-icon.png",
       "/offline.html",
       "/privacy-policy.html",
       "/terms-and-conditions.html",
@@ -151,7 +152,10 @@ function writePwa(dist, project, options) {
   const cacheName = `${project.APP_SLUG}-${crypto.createHash("sha256").update(urls.join("|")).digest("hex").slice(0, 10)}`;
   const manifest = {
     name: project.APP_NAME,
-    short_name: project.APP_NAME.slice(0, 12),
+    short_name: (project.APP_NAME.includes(" - ")
+      ? project.APP_NAME.split(" - ")[0]
+      : project.APP_NAME
+    ).slice(0, 12),
     description: project.APP_DESCRIPTION,
     start_url: options.startPath || "/",
     scope: "/",
@@ -159,7 +163,10 @@ function writePwa(dist, project, options) {
     background_color: options.backgroundColor || "#ffffff",
     theme_color: options.themeColor || "#ffffff",
     lang: "en",
-    icons: [{ src: "/icon.png", sizes: "1024x1024", type: "image/png", purpose: "any" }],
+    icons: [
+      { src: "/icon.png", sizes: "1024x1024", type: "image/png", purpose: "any" },
+      { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   };
   fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
   fs.writeFileSync(path.join(dist, "sw.js"), serviceWorkerSource(cacheName, urls, options.aliases || []));
