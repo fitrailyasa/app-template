@@ -48,6 +48,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     supportsTablet: true,
     bundleIdentifier: env.IOS_BUNDLE_IDENTIFIER,
     buildNumber: env.IOS_BUILD_NUMBER,
+    infoPlist: {
+      ITSAppUsesNonExemptEncryption: false,
+    },
   },
   android: {
     package: env.ANDROID_PACKAGE,
